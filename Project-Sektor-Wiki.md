@@ -51,11 +51,10 @@
 <p>This bot scans cryptocurrency markets for <strong>imbalance patterns</strong> — Fair Value Gaps (FVGs) and Order Blocks (OBs) where price is likely to retrace and reverse. When detected, it uses AI to analyze the opportunity and execute trades autonomously.</p>
 <h3>Two Types of Imbalances</h3>
 
-Type | Timeframe | Description | Target Hold
--- | -- | -- | --
-Daily Imbalance | 1D | FVG/OB on daily chart, scanned with 4H precision | 1–2 days
-Weekly Imbalance | 1W | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week
-
+| Type             | Timeframe | Description                                             | Target Hold |
+| ---------------- | --------- | ------------------------------------------------------- | ----------- |
+| Daily Imbalance  | 1D        | FVG/OB on daily chart, scanned with 4H precision        | 1–2 days    |
+| Weekly Imbalance | 1W        | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week     |
 
 <hr>
 <h2>Additional Documentation</h2>
@@ -66,29 +65,40 @@ Weekly Imbalance | 1W | Major FVG/OB on weekly chart, scanned with 1D precision 
 
 > **⚠️ IMPORTANT: This bot is for educational and research purposes only.**
 >
-> - **Not Financial Advice:** This software is not investment advice, financial advice, or trading advice.
-> - **High Risk:** Trading cryptocurrencies carries substantial risk of loss. You can lose your entire investment.
+> - **Not Financial Advice:** This software is not investment advice, financial
+>   advice, or trading advice.
+> - **High Risk:** Trading cryptocurrencies carries substantial risk of loss.
+>   You can lose your entire investment.
 > - **Past Performance:** Past performance does not guarantee future results.
-> - **Paper Trading Default:** This bot runs in paper trading mode by default for a reason. Always test thoroughly with paper trading before using real funds.
-> - **Use at Your Own Risk:** The author(s) are not responsible for any losses incurred while using this software.
+> - **Paper Trading Default:** This bot runs in paper trading mode by default
+>   for a reason. Always test thoroughly with paper trading before using real
+>   funds.
+> - **Use at Your Own Risk:** The author(s) are not responsible for any losses
+>   incurred while using this software.
 
-A Python-based crypto trading bot that identifies and trades **imbalance patterns** (Fair Value Gaps and Order Blocks) in cryptocurrency markets using AI-powered analysis. The bot is designed for capital preservation with strict risk controls.
+A Python-based crypto trading bot that identifies and trades **imbalance
+patterns** (Fair Value Gaps and Order Blocks) in cryptocurrency markets using
+AI-powered analysis. The bot is designed for capital preservation with strict
+risk controls.
 
 ---
 
-
 ## What This Bot Does
 
-This bot scans cryptocurrency markets for **imbalance patterns** — Fair Value Gaps (FVGs) and Order Blocks (OBs) where price is likely to retrace and reverse. When detected, it uses AI to analyze the opportunity and execute trades autonomously.
+This bot scans cryptocurrency markets for **imbalance patterns** — Fair Value
+Gaps (FVGs) and Order Blocks (OBs) where price is likely to retrace and reverse.
+When detected, it uses AI to analyze the opportunity and execute trades
+autonomously.
 
 ### Two Types of Imbalances
 
-| Type | Timeframe | Description | Target Hold |
-| --- | --- | --- | --- |
-| **Daily Imbalance** | 1D | FVG/OB on daily chart, scanned with 4H precision | 1–2 days |
-| **Weekly Imbalance** | 1W | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week |
+| Type                 | Timeframe | Description                                             | Target Hold |
+| -------------------- | --------- | ------------------------------------------------------- | ----------- |
+| **Daily Imbalance**  | 1D        | FVG/OB on daily chart, scanned with 4H precision        | 1–2 days    |
+| **Weekly Imbalance** | 1W        | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week     |
 
-The bot can hold **one Daily position** and **one Weekly position simultaneously**.
+The bot can hold **one Daily position** and **one Weekly position
+simultaneously**.
 
 ---
 
@@ -171,13 +181,15 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
 
 ### Exchange Interaction
 
-- **[[CCXT](https://ccxt.com/)](https://ccxt.com/)** — Unified library for crypto exchange APIs
+- **[[CCXT](https://ccxt.com/)](https://ccxt.com/)** — Unified library for
+  crypto exchange APIs
   - Used for: Fetching OHLCV, tickers, order books, balances, placing orders
   - Exchange: Crypto.com (spot trading)
 
 ### Technical Analysis
 
-- **[[Pandas-TA](https://twopirllc.github.io/pandas-ta/)](https://twopirllc.github.io/pandas-ta/)** — Technical analysis indicators
+- **[[Pandas-TA](https://twopirllc.github.io/pandas-ta/)](https://twopirllc.github.io/pandas-ta/)**
+  — Technical analysis indicators
   - **RSI (14)** — Relative Strength Index for overbought/oversold
   - **Bollinger Bands (20,2)** — Volatility bands
   - **MACD (12,26,9)** — Trend momentum
@@ -188,7 +200,8 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
 
 ### AI Decision Making
 
-- **[[DeepSeek R1](https://deepseek.com/)](https://deepseek.com/)** — Free LLM for pre-screening (via OpenRouter)
+- **[[DeepSeek R1](https://deepseek.com/)](https://deepseek.com/)** — Free LLM
+  for pre-screening (via OpenRouter)
   - **Model**: `deepseek/deepseek-r1-0528:free`
   - Role: Quick go/no-go screener
   - Task: Determine if setup warrants full Opus analysis
@@ -196,7 +209,8 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
   - Cost: **FREE** (via OpenRouter)
   - Falls back to Opus on timeout/failure
 
-- **[[Anthropic Claude](https://www.anthropic.com/)](https://www.anthropic.com/)** — LLM for trading decisions
+- **[[Anthropic Claude](https://www.anthropic.com/)](https://www.anthropic.com/)**
+  — LLM for trading decisions
   - **Claude Opus 4.5** (`claude-opus-4-5-20251101`)
     - Role: Full Opportunity Analyst (only after DeepSeek approval)
     - Task: Analyze market data, identify imbalances, output trade signals
@@ -205,7 +219,8 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
 ### News Sentiment Analysis
 
 - **RSS News Client** — Real-time crypto news aggregation
-  - **Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin Magazine, NewsBTC, CryptoPotato
+  - **Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin Magazine,
+    NewsBTC, CryptoPotato
   - **Sentiment Analysis**: Bullish/bearish keyword detection
   - **Integration**: News context added to LLM analysis prompts
   - **Caching**: 5-minute in-memory cache for performance
@@ -239,8 +254,10 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
   - Written by Opus after each trade
   - Used in subsequent analysis prompts
   - Mirrored in SurrealDB with graph edges to source trades
-  - **Belief scoring**: Relevance based on regime match, symbol match, timeframe match, and recency
-  - **Injected per analysis**: Up to 5 relevant beliefs injected into each LLM prompt
+  - **Belief scoring**: Relevance based on regime match, symbol match, timeframe
+    match, and recency
+  - **Injected per analysis**: Up to 5 relevant beliefs injected into each LLM
+    prompt
 
 ---
 
@@ -266,12 +283,12 @@ Identifies institutional order blocks:
 
 Classifies market conditions for position sizing:
 
-| Regime | Condition |
-| --- | --- |
-| **TRENDING_UP** | ADX > 25, price above EMA50 |
+| Regime            | Condition                   |
+| ----------------- | --------------------------- |
+| **TRENDING_UP**   | ADX > 25, price above EMA50 |
 | **TRENDING_DOWN** | ADX > 25, price below EMA50 |
-| **VOLATILE** | ATR > 1.5x average ATR |
-| **RANGING** | Default state |
+| **VOLATILE**      | ATR > 1.5x average ATR      |
+| **RANGING**       | Default state               |
 
 ### 4. Support/Resistance Identification
 
@@ -284,27 +301,31 @@ Uses pivot point detection (5-candle window) to identify key levels for:
 ### 5. Multi-Timeframe Analysis
 
 | Position Type | Primary TF | Context TF |
-| --- | --- | --- |
-| Daily | 1D | 4H |
-| Weekly | 1W | 1D |
+| ------------- | ---------- | ---------- |
+| Daily         | 1D         | 4H         |
+| Weekly        | 1W         | 1D         |
 
 ### 6. Regime-Based Position Sizing
 
-| Condition | Size |
-| --- | --- |
-| Normal conditions | 45% of capital per position |
-| Volatile market | 22.5% (50% reduction) |
-| Counter-trend trades | 22.5% (50% reduction) |
+| Condition            | Size                        |
+| -------------------- | --------------------------- |
+| Normal conditions    | 45% of capital per position |
+| Volatile market      | 22.5% (50% reduction)       |
+| Counter-trend trades | 22.5% (50% reduction)       |
 
 ### 7. News Sentiment Integration
 
 Real-time news sentiment analysis integrated into trading decisions:
 
-- **7 RSS Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin Magazine, NewsBTC, CryptoPotato
-- **Sentiment Detection**: Bullish/bearish keyword analysis with confidence scoring
-- **Smart Filtering**: BTC-specific news for Bitcoin pairs, general crypto news for others
+- **7 RSS Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin
+  Magazine, NewsBTC, CryptoPotato
+- **Sentiment Detection**: Bullish/bearish keyword analysis with confidence
+  scoring
+- **Smart Filtering**: BTC-specific news for Bitcoin pairs, general crypto news
+  for others
 - **Non-Blocking**: 15-second timeout ensures news never delays trade execution
-- **Deduplication**: Jaccard similarity (0.8 threshold) removes duplicate headlines
+- **Deduplication**: Jaccard similarity (0.8 threshold) removes duplicate
+  headlines
 
 Example news sentiment output in LLM prompt:
 
@@ -321,12 +342,12 @@ Headlines:
 
 The bot fetches the daily Fear & Greed Index from alternative.me API:
 
-| Range | Label | Effect |
-| --- | --- | --- |
-| 0–25 | Extreme Fear | Elevated conviction for longs |
-| 26–45 | Fear | — |
-| 46–55 | Neutral | — |
-| 56–75 | Greed | — |
+| Range  | Label         | Effect                                          |
+| ------ | ------------- | ----------------------------------------------- |
+| 0–25   | Extreme Fear  | Elevated conviction for longs                   |
+| 26–45  | Fear          | —                                               |
+| 46–55  | Neutral       | —                                               |
+| 56–75  | Greed         | —                                               |
 | 76–100 | Extreme Greed | Elevated conviction for shorts / tighter sizing |
 
 This index is included in LLM prompts to inform trading decisions.
@@ -336,6 +357,7 @@ This index is included in LLM prompts to inform trading decisions.
 Two-stage AI analysis for cost optimization:
 
 **Stage 1 — DeepSeek R1 (Free)**:
+
 - Quick go/no-go decision before expensive Opus call
 - Uses `deepseek/deepseek-r1-0528:free` via OpenRouter
 - 30-second timeout (free tier)
@@ -344,40 +366,41 @@ Two-stage AI analysis for cost optimization:
 - Falls back to Opus on timeout/failure
 
 **Stage 2 — Claude Opus 4.5**:
+
 - Only called if DeepSeek approves (proceed=true)
 - Full analysis with news sentiment
 - More expensive but more thorough
 
 **Screening Logic**:
 
-| DeepSeek Signal | Confidence | Action |
-| --- | --- | --- |
-| BUY/SELL | HIGH/MEDIUM | Proceed to Opus |
-| BUY/SELL | LOW | Stay on watchlist |
-| NEUTRAL | Any | Stay on watchlist |
-| Timeout/Failure | — | Fall back to Opus |
+| DeepSeek Signal | Confidence  | Action            |
+| --------------- | ----------- | ----------------- |
+| BUY/SELL        | HIGH/MEDIUM | Proceed to Opus   |
+| BUY/SELL        | LOW         | Stay on watchlist |
+| NEUTRAL         | Any         | Stay on watchlist |
+| Timeout/Failure | —           | Fall back to Opus |
 
 **Logging Prefixes**:
 
-| Prefix | Meaning |
-| --- | --- |
-| 🔍 | DeepSeek approved — escalating to Opus |
-| ⏭️ | DeepSeek screened out — Opus skipped |
-| ⚠️ | DeepSeek failed — falling back to Opus |
-| 💬 | DeepSeek reasoning output |
+| Prefix | Meaning                                |
+| ------ | -------------------------------------- |
+| 🔍     | DeepSeek approved — escalating to Opus |
+| ⏭️     | DeepSeek screened out — Opus skipped   |
+| ⚠️     | DeepSeek failed — falling back to Opus |
+| 💬     | DeepSeek reasoning output              |
 
 ---
 
 ## Risk Protections
 
-| Protection | Value | Description |
-| --- | --- | --- |
-| **Daily Cost Limit** | $1.00 max | Stops LLM calls if API costs exceed limit |
-| **Spread Limit** | 0.5% max | Aborts trade if bid-ask spread too wide |
-| **Min Volume** | $1M USD min | Aborts trade if 24h volume too low |
-| **Max Drawdown** | 10% weekly | Loss limit to prevent large drawdowns |
-| **Position Size** | 45% capital | Leaves buffer for managing positions |
-| **Paper Trading** | Default ON | All trades simulated unless disabled |
+| Protection           | Value       | Description                               |
+| -------------------- | ----------- | ----------------------------------------- |
+| **Daily Cost Limit** | $1.00 max   | Stops LLM calls if API costs exceed limit |
+| **Spread Limit**     | 0.5% max    | Aborts trade if bid-ask spread too wide   |
+| **Min Volume**       | $1M USD min | Aborts trade if 24h volume too low        |
+| **Max Drawdown**     | 10% weekly  | Loss limit to prevent large drawdowns     |
+| **Position Size**    | 45% capital | Leaves buffer for managing positions      |
+| **Paper Trading**    | Default ON  | All trades simulated unless disabled      |
 
 ### Order Book Imbalance
 
@@ -388,13 +411,13 @@ The bot fetches real-time order book data to measure buying/selling pressure:
 - **Top-10 Imbalance**: Sum of top 10 bids vs asks
 - **Micro-Price**: Volume-weighted mid-price for more accurate pricing
 
-| Label | Threshold |
-| --- | --- |
-| Strong Bid Pressure | ≥ 1.5x |
-| Mild Bid Pressure | ≥ 1.15x |
-| Balanced | — |
-| Mild Ask Pressure | ≤ 0.87x |
-| Strong Ask Pressure | ≤ 0.67x |
+| Label               | Threshold |
+| ------------------- | --------- |
+| Strong Bid Pressure | ≥ 1.5x    |
+| Mild Bid Pressure   | ≥ 1.15x   |
+| Balanced            | —         |
+| Mild Ask Pressure   | ≤ 0.87x   |
+| Strong Ask Pressure | ≤ 0.67x   |
 
 ---
 
@@ -402,23 +425,23 @@ The bot fetches real-time order book data to measure buying/selling pressure:
 
 The bot tracks performance metrics per trading session for funnel analysis:
 
-| Metric | Description |
-| --- | --- |
-| **Zones Entered** | Opportunities that retraced into the imbalance zone |
-| **Rejected (Candle)** | Failed rejection candle confirmation gate |
-| **Rejected (Volume)** | Failed volume confirmation gate |
-| **Rejected (DeepSeek)** | DeepSeek pre-screening said no |
-| **Rejected (Opus)** | Claude Opus analysis said no |
-| **Trades Executed** | Successfully executed trades |
+| Metric                  | Description                                         |
+| ----------------------- | --------------------------------------------------- |
+| **Zones Entered**       | Opportunities that retraced into the imbalance zone |
+| **Rejected (Candle)**   | Failed rejection candle confirmation gate           |
+| **Rejected (Volume)**   | Failed volume confirmation gate                     |
+| **Rejected (DeepSeek)** | DeepSeek pre-screening said no                      |
+| **Rejected (Opus)**     | Claude Opus analysis said no                        |
+| **Trades Executed**     | Successfully executed trades                        |
 
 Sessions are tracked by market hours (Eastern Time):
 
-| Session | Hours (ET) |
-| --- | --- |
-| 🌏 ASIA | 8 PM – 5 AM |
-| 🇬🇧 LONDON | 3 AM – 8 AM |
+| Session                | Hours (ET)  |
+| ---------------------- | ----------- |
+| 🌏 ASIA                | 8 PM – 5 AM |
+| 🇬🇧 LONDON              | 3 AM – 8 AM |
 | 🇬🇧🇺🇸 LONDON/NY OVERLAP | 8 AM – 1 PM |
-| 🇺🇸 NEW YORK | 1 PM – 5 PM |
+| 🇺🇸 NEW YORK            | 1 PM – 5 PM |
 
 Session reports are automatically sent via Telegram when the session changes.
 
@@ -430,31 +453,34 @@ Before executing a trade, the bot applies multiple confirmation gates:
 
 ### 1. Rejection Candle Confirmation
 
-After price retraces into an imbalance zone, the bot waits for a confirmation candle with a valid rejection pattern:
+After price retraces into an imbalance zone, the bot waits for a confirmation
+candle with a valid rejection pattern:
 
 **Bullish Setups** (price dropping into bullish zone):
 
-| Pattern | Criteria |
-| --- | --- |
-| Hammer / Pin Bar | Lower wick ≥ 2x candle body, small upper wick |
-| Dragonfly Doji | Body < 30% of range, lower wick > 60% of range |
+| Pattern           | Criteria                                                   |
+| ----------------- | ---------------------------------------------------------- |
+| Hammer / Pin Bar  | Lower wick ≥ 2x candle body, small upper wick              |
+| Dragonfly Doji    | Body < 30% of range, lower wick > 60% of range             |
 | Bullish Engulfing | Current bullish candle fully engulfs previous bearish body |
 
 **Bearish Setups** (price rising into bearish zone):
 
-| Pattern | Criteria |
-| --- | --- |
-| Shooting Star | Upper wick ≥ 2x candle body, small lower wick |
-| Gravestone Doji | Body < 30% of range, upper wick > 60% of range |
+| Pattern           | Criteria                                                   |
+| ----------------- | ---------------------------------------------------------- |
+| Shooting Star     | Upper wick ≥ 2x candle body, small lower wick              |
+| Gravestone Doji   | Body < 30% of range, upper wick > 60% of range             |
 | Bearish Engulfing | Current bearish candle fully engulfs previous bullish body |
 
 ### 2. Volume Confirmation
 
-The confirmation candle must have above-average volume (> 20-period SMA) to validate institutional interest.
+The confirmation candle must have above-average volume (> 20-period SMA) to
+validate institutional interest.
 
 ### 3. DeepSeek Pre-Screening
 
-Free LLM screening layer provides initial go/no-go decision. See [[DeepSeek Pre-Screening Layer](https://claude.ai/chat/2a906112-d76e-4d85-8ccd-3cfa3ecd7f5c#8-deepseek-pre-screening-layer)](#8-deepseek-pre-screening-layer).
+Free LLM screening layer provides initial go/no-go decision. See
+[[DeepSeek Pre-Screening Layer](https://claude.ai/chat/2a906112-d76e-4d85-8ccd-3cfa3ecd7f5c#8-deepseek-pre-screening-layer)](#8-deepseek-pre-screening-layer).
 
 ---
 
@@ -464,21 +490,21 @@ The bot actively manages open positions using AI reviews.
 
 ### Review Triggers
 
-| Trigger | Description |
-| --- | --- |
-| **Danger Zone** | Price within 0.5% of stop loss |
-| **Milestone 1R** | Position reached 1x risk (100% of SL distance) profit |
-| **Milestone 2R** | Position reached 2x risk (200% of SL distance) profit |
-| **Stale Position** | 50% of time elapsed with < 0.5% profit |
-| **Regime Change** | Market regime shifted from entry conditions |
-| **Sentiment Flip** | News sentiment reversed from entry |
+| Trigger            | Description                                           |
+| ------------------ | ----------------------------------------------------- |
+| **Danger Zone**    | Price within 0.5% of stop loss                        |
+| **Milestone 1R**   | Position reached 1x risk (100% of SL distance) profit |
+| **Milestone 2R**   | Position reached 2x risk (200% of SL distance) profit |
+| **Stale Position** | 50% of time elapsed with < 0.5% profit                |
+| **Regime Change**  | Market regime shifted from entry conditions           |
+| **Sentiment Flip** | News sentiment reversed from entry                    |
 
 ### AI Review Cooldowns
 
-| Model | Cooldown | Description |
-| --- | --- | --- |
+| Model        | Cooldown   | Description                                    |
+| ------------ | ---------- | ---------------------------------------------- |
 | **DeepSeek** | 30 minutes | Minimum time between DeepSeek position reviews |
-| **Opus** | 6 hours | Minimum time between Opus position reviews |
+| **Opus**     | 6 hours    | Minimum time between Opus position reviews     |
 
 ### AI Actions
 
@@ -490,11 +516,11 @@ When triggered, AI can:
 
 ### Position Exit Rules
 
-| Rule | Daily Positions | Weekly Positions |
-| --- | --- | --- |
-| **Break-Even** | > 1.5% profit → SL to entry | > 3.0% profit → SL to entry |
+| Rule              | Daily Positions                      | Weekly Positions                     |
+| ----------------- | ------------------------------------ | ------------------------------------ |
+| **Break-Even**    | > 1.5% profit → SL to entry          | > 3.0% profit → SL to entry          |
 | **Trailing Stop** | > 3% profit → Trail at −2% from peak | > 5% profit → Trail at −3% from peak |
-| **Time Exit** | 48h with < 1% profit | 336h (14 days) with < 2% profit |
+| **Time Exit**     | 48h with < 1% profit                 | 336h (14 days) with < 2% profit      |
 
 ---
 
@@ -504,15 +530,18 @@ The bot analyzes volume distribution to identify high-probability zones:
 
 - **Volume Nodes**: Price levels with high trading activity
 - **Volume Gaps**: Areas with low volume (likely to fill)
-- **Volume Spike Detection**: > 2x average volume indicates institutional activity
+- **Volume Spike Detection**: > 2x average volume indicates institutional
+  activity
 
-Volume analysis is used alongside imbalance detection to prioritise high-probability setups.
+Volume analysis is used alongside imbalance detection to prioritise
+high-probability setups.
 
 ---
 
 ## Configuration
 
-All settings are in [`[config.py](https://claude.ai/chat/config.py)`](config.py):
+All settings are in
+[`[config.py](https://claude.ai/chat/config.py)`](config.py):
 
 ```python
 # Trading Pairs
@@ -602,7 +631,8 @@ SURREALDB_URL=surrealkv://data/surreal.db   # embedded (default)
 python main.py
 ```
 
-The bot starts in **Paper Trading mode** by default with a $50 simulated balance. To enable real trading, set the following in `config.py`:
+The bot starts in **Paper Trading mode** by default with a $50 simulated
+balance. To enable real trading, set the following in `config.py`:
 
 ```python
 PAPER_TRADING = False
@@ -612,27 +642,30 @@ PAPER_TRADING = False
 
 ## SurrealDB Data Layer
 
-The bot uses SurrealDB as a secondary data store that mirrors SQLite and JSON writes, then gradually replaces them as the primary read source for AI context retrieval.
+The bot uses SurrealDB as a secondary data store that mirrors SQLite and JSON
+writes, then gradually replaces them as the primary read source for AI context
+retrieval.
 
 ### Architecture: Dual-Write with Progressive Read Migration
 
-| Phase | Writes | Reads |
-| --- | --- | --- |
-| **Phase 1** (Dual-Write) | SQLite/JSON + SurrealDB (shadow) | SQLite/JSON only |
+| Phase                    | Writes                           | Reads                                         |
+| ------------------------ | -------------------------------- | --------------------------------------------- |
+| **Phase 1** (Dual-Write) | SQLite/JSON + SurrealDB (shadow) | SQLite/JSON only                              |
 | **Phase 2** (Read Layer) | SQLite/JSON + SurrealDB (shadow) | **SurrealDB-first** → fallback to SQLite/JSON |
 
 ### Phase 1: Dual-Write Shadow Layer
 
 When enabled, every write operation is duplicated to SurrealDB:
 
-| Record Type | SurrealDB Record | Graph Edge |
-| --- | --- | --- |
-| Trade | `trade:{id}` | — |
-| Belief | `belief:{id}` | `belief:{id}->learned_from->trade:{trade_id}` |
-| Screening | `screening:{id}` | — |
-| Bot State | `state:bot` | — |
+| Record Type | SurrealDB Record | Graph Edge                                    |
+| ----------- | ---------------- | --------------------------------------------- |
+| Trade       | `trade:{id}`     | —                                             |
+| Belief      | `belief:{id}`    | `belief:{id}->learned_from->trade:{trade_id}` |
+| Screening   | `screening:{id}` | —                                             |
+| Bot State   | `state:bot`      | —                                             |
 
-The graph edge (`belief->learned_from->trade`) captures which trade a belief was learned from, enabling regime-based belief retrieval in Phase 2.
+The graph edge (`belief->learned_from->trade`) captures which trade a belief was
+learned from, enabling regime-based belief retrieval in Phase 2.
 
 ### Phase 2: Read Layer for AI Context
 
@@ -641,7 +674,8 @@ Phase 2 upgrades two hot paths that feed context into Opus:
 #### 1. Belief Retrieval (for trade analysis prompts)
 
 - **Before**: In-memory Python scoring over `beliefs.json` based on tag matching
-- **After**: SurrealDB graph query that filters by the regime of the _source trade_
+- **After**: SurrealDB graph query that filters by the regime of the _source
+  trade_
 
 ```sql
 -- Graph traversal ranks beliefs by source trade regime
@@ -651,7 +685,8 @@ WHERE symbol = $symbol
 ORDER BY regime_match DESC, timestamp DESC
 ```
 
-This is semantically richer — a belief earns relevance from what actually happened, not from how it was labelled.
+This is semantically richer — a belief earns relevance from what actually
+happened, not from how it was labelled.
 
 #### 2. Trade Context for Analysis (`analyze_trades.py`)
 
@@ -669,14 +704,15 @@ The query progressively loosens filters if too few results:
 
 All SurrealDB operations have automatic fallbacks:
 
-| Operation | Fallback |
-| --- | --- |
-| Belief query fails | JSON scoring over `beliefs.json` |
-| Belief query returns empty | JSON scoring over `beliefs.json` |
-| Trade query fails | SQLite `get_trades_by_conditions()` |
-| Trade query returns empty | SQLite `get_recent_trades(limit=50)` |
+| Operation                  | Fallback                             |
+| -------------------------- | ------------------------------------ |
+| Belief query fails         | JSON scoring over `beliefs.json`     |
+| Belief query returns empty | JSON scoring over `beliefs.json`     |
+| Trade query fails          | SQLite `get_trades_by_conditions()`  |
+| Trade query returns empty  | SQLite `get_recent_trades(limit=50)` |
 
-Fallbacks are transparent — callers receive identical data shapes regardless of which source was used. Logs always indicate the source at INFO level:
+Fallbacks are transparent — callers receive identical data shapes regardless of
+which source was used. Logs always indicate the source at INFO level:
 
 ```
 [SurrealDB] Loaded 5 beliefs for BTC/USDT/daily regime=TRENDING_UP (3 regime-matched)
@@ -686,13 +722,14 @@ Fallbacks are transparent — callers receive identical data shapes regardless o
 
 ### SurrealDB Configuration
 
-| Variable | Default | Description |
-| --- | --- | --- |
-| `SURREALDB_URL` | `surrealkv://data/surreal.db` | Embedded KV store (no server) |
-| | `ws://localhost:8000` | Standalone SurrealDB server |
-| `READ_TIMEOUT_SECS` | `3` | Max wait for SurrealDB reads |
+| Variable            | Default                       | Description                   |
+| ------------------- | ----------------------------- | ----------------------------- |
+| `SURREALDB_URL`     | `surrealkv://data/surreal.db` | Embedded KV store (no server) |
+|                     | `ws://localhost:8000`         | Standalone SurrealDB server   |
+| `READ_TIMEOUT_SECS` | `3`                           | Max wait for SurrealDB reads  |
 
-> SurrealDB is optional. If the package is not installed or `SURREALDB_URL` is empty, the bot gracefully degrades to SQLite/JSON-only operation.
+> SurrealDB is optional. If the package is not installed or `SURREALDB_URL` is
+> empty, the bot gracefully degrades to SQLite/JSON-only operation.
 
 ---
 
@@ -776,47 +813,47 @@ The bot maintains state in `data/bot_state.json`:
 
 All trades are logged to SQLite (`data/trades.db`):
 
-| Field | Description |
-| --- | --- |
-| `id` | Unique trade ID |
-| `symbol` | Trading pair |
-| `timeframe` | daily/weekly |
-| `side` | buy/sell |
-| `entry_price` | Entry price |
-| `exit_price` | Exit price (when closed) |
-| `size` | Position size |
-| `pnl` | Profit/loss in USD |
-| `pnl_percent` | Profit/loss percentage |
-| `entry_time` | Unix timestamp of entry |
-| `exit_time` | Unix timestamp of exit |
-| `entry_reason` | Why the trade was entered |
-| `exit_reason` | Why the trade was exited |
-| `stop_loss` | SL price |
-| `take_profit` | TP price |
-| `regime` | Market regime at entry |
-| `market_context` | JSON snapshot of indicators |
-| `analysis_context` | JSON of LLM analysis |
-| `status` | OPEN/CLOSED |
+| Field              | Description                 |
+| ------------------ | --------------------------- |
+| `id`               | Unique trade ID             |
+| `symbol`           | Trading pair                |
+| `timeframe`        | daily/weekly                |
+| `side`             | buy/sell                    |
+| `entry_price`      | Entry price                 |
+| `exit_price`       | Exit price (when closed)    |
+| `size`             | Position size               |
+| `pnl`              | Profit/loss in USD          |
+| `pnl_percent`      | Profit/loss percentage      |
+| `entry_time`       | Unix timestamp of entry     |
+| `exit_time`        | Unix timestamp of exit      |
+| `entry_reason`     | Why the trade was entered   |
+| `exit_reason`      | Why the trade was exited    |
+| `stop_loss`        | SL price                    |
+| `take_profit`      | TP price                    |
+| `regime`           | Market regime at entry      |
+| `market_context`   | JSON snapshot of indicators |
+| `analysis_context` | JSON of LLM analysis        |
+| `status`           | OPEN/CLOSED                 |
 
 ### Screening Log
 
 DeepSeek screening results are also logged to `data/trades.db`:
 
-| Field | Description |
-| --- | --- |
-| `id` | Unique screening ID |
-| `timestamp` | Unix timestamp |
-| `symbol` | Trading pair |
-| `timeframe` | daily/weekly |
-| `model` | Model used (deepseek-r1) |
-| `signal` | BUY/SELL/NEUTRAL |
-| `confidence` | HIGH/MEDIUM/LOW |
-| `reasoning` | Brief explanation |
-| `proceed` | 1 if approved for Opus, 0 if not |
-| `prompt_tokens` | Token count (logged, not charged) |
+| Field               | Description                       |
+| ------------------- | --------------------------------- |
+| `id`                | Unique screening ID               |
+| `timestamp`         | Unix timestamp                    |
+| `symbol`            | Trading pair                      |
+| `timeframe`         | daily/weekly                      |
+| `model`             | Model used (deepseek-r1)          |
+| `signal`            | BUY/SELL/NEUTRAL                  |
+| `confidence`        | HIGH/MEDIUM/LOW                   |
+| `reasoning`         | Brief explanation                 |
+| `proceed`           | 1 if approved for Opus, 0 if not  |
+| `prompt_tokens`     | Token count (logged, not charged) |
 | `completion_tokens` | Token count (logged, not charged) |
-| `raw_response` | Full model JSON response |
-| `escalated_to_opus` | 1 if Opus was called, 0 if not |
+| `raw_response`      | Full model JSON response          |
+| `escalated_to_opus` | 1 if Opus was called, 0 if not    |
 
 ---
 
@@ -836,14 +873,14 @@ DeepSeek screening results are also logged to `data/trades.db`:
 
 ## Cost Efficiency
 
-| Strategy | Description |
-| --- | --- |
-| **DeepSeek pre-screening** | Free tier filters out weak setups before Opus |
-| **Watchlist-based approach** | Only analyzes when price retraces into zones |
-| **CSV formatting** | Reduces tokens by 40–50% vs JSON |
-| **Prompt caching** | 90% discount on Anthropic cache reads |
-| **Daily cost limit** | $1/day cap prevents runaway spending |
-| **Dual model** | DeepSeek (free) → Opus (paid) only when approved |
+| Strategy                     | Description                                      |
+| ---------------------------- | ------------------------------------------------ |
+| **DeepSeek pre-screening**   | Free tier filters out weak setups before Opus    |
+| **Watchlist-based approach** | Only analyzes when price retraces into zones     |
+| **CSV formatting**           | Reduces tokens by 40–50% vs JSON                 |
+| **Prompt caching**           | 90% discount on Anthropic cache reads            |
+| **Daily cost limit**         | $1/day cap prevents runaway spending             |
+| **Dual model**               | DeepSeek (free) → Opus (paid) only when approved |
 
 ---
 
@@ -871,20 +908,22 @@ The bot uses Eastern Time (ET) timestamps with trading session tracking:
 2024-01-15 09:30:00 ET | 🇺🇸 NEW YORK | strategy - INFO - Running pipeline...
 ```
 
-| Session | Hours (ET) |
-| --- | --- |
-| 🌏 ASIA | 8 PM – 5 AM |
-| 🇬🇧 LONDON | 3 AM – 8 AM |
+| Session                | Hours (ET)  |
+| ---------------------- | ----------- |
+| 🌏 ASIA                | 8 PM – 5 AM |
+| 🇬🇧 LONDON              | 3 AM – 8 AM |
 | 🇬🇧🇺🇸 LONDON/NY OVERLAP | 8 AM – 1 PM |
-| 🇺🇸 NEW YORK | 1 PM – 5 PM |
+| 🇺🇸 NEW YORK            | 1 PM – 5 PM |
 
 ---
 
 ## Additional Documentation
 
-- [`[QUICK_START.md](https://claude.ai/chat/QUICK_START)`](QUICK_START) — Quick start guide
+- [`[QUICK_START.md](https://claude.ai/chat/QUICK_START)`](QUICK_START) — Quick
+  start guide
 
 Trading Bot (Survival Mode)</h1>
+
 <blockquote>
 <p><strong>⚠️ IMPORTANT: This bot is for educational and research purposes only.</strong></p>
 <ul>
@@ -937,11 +976,10 @@ Trading Bot (Survival Mode)</h1>
 <p>This bot scans cryptocurrency markets for <strong>imbalance patterns</strong> — Fair Value Gaps (FVGs) and Order Blocks (OBs) where price is likely to retrace and reverse. When detected, it uses AI to analyze the opportunity and execute trades autonomously.</p>
 <h3>Two Types of Imbalances</h3>
 
-Type | Timeframe | Description | Target Hold
--- | -- | -- | --
-Daily Imbalance | 1D | FVG/OB on daily chart, scanned with 4H precision | 1–2 days
-Weekly Imbalance | 1W | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week
-
+| Type             | Timeframe | Description                                             | Target Hold |
+| ---------------- | --------- | ------------------------------------------------------- | ----------- |
+| Daily Imbalance  | 1D        | FVG/OB on daily chart, scanned with 4H precision        | 1–2 days    |
+| Weekly Imbalance | 1W        | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week     |
 
 <hr>
 <h2>Additional Documentation</h2>
@@ -953,13 +991,21 @@ Weekly Imbalance | 1W | Major FVG/OB on weekly chart, scanned with 1D precision 
 
 > **⚠️ IMPORTANT: This bot is for educational and research purposes only.**
 >
-> - **Not Financial Advice:** This software is not investment advice, financial advice, or trading advice.
-> - **High Risk:** Trading cryptocurrencies carries substantial risk of loss. You can lose your entire investment.
+> - **Not Financial Advice:** This software is not investment advice, financial
+>   advice, or trading advice.
+> - **High Risk:** Trading cryptocurrencies carries substantial risk of loss.
+>   You can lose your entire investment.
 > - **Past Performance:** Past performance does not guarantee future results.
-> - **Paper Trading Default:** This bot runs in paper trading mode by default for a reason. Always test thoroughly with paper trading before using real funds.
-> - **Use at Your Own Risk:** The author(s) are not responsible for any losses incurred while using this software.
+> - **Paper Trading Default:** This bot runs in paper trading mode by default
+>   for a reason. Always test thoroughly with paper trading before using real
+>   funds.
+> - **Use at Your Own Risk:** The author(s) are not responsible for any losses
+>   incurred while using this software.
 
-A Python-based crypto trading bot that identifies and trades **imbalance patterns** (Fair Value Gaps and Order Blocks) in cryptocurrency markets using AI-powered analysis. The bot is designed for capital preservation with strict risk controls.
+A Python-based crypto trading bot that identifies and trades **imbalance
+patterns** (Fair Value Gaps and Order Blocks) in cryptocurrency markets using
+AI-powered analysis. The bot is designed for capital preservation with strict
+risk controls.
 
 ---
 
@@ -999,16 +1045,20 @@ A Python-based crypto trading bot that identifies and trades **imbalance pattern
 
 ## What This Bot Does
 
-This bot scans cryptocurrency markets for **imbalance patterns** — Fair Value Gaps (FVGs) and Order Blocks (OBs) where price is likely to retrace and reverse. When detected, it uses AI to analyze the opportunity and execute trades autonomously.
+This bot scans cryptocurrency markets for **imbalance patterns** — Fair Value
+Gaps (FVGs) and Order Blocks (OBs) where price is likely to retrace and reverse.
+When detected, it uses AI to analyze the opportunity and execute trades
+autonomously.
 
 ### Two Types of Imbalances
 
-| Type | Timeframe | Description | Target Hold |
-| --- | --- | --- | --- |
-| **Daily Imbalance** | 1D | FVG/OB on daily chart, scanned with 4H precision | 1–2 days |
-| **Weekly Imbalance** | 1W | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week |
+| Type                 | Timeframe | Description                                             | Target Hold |
+| -------------------- | --------- | ------------------------------------------------------- | ----------- |
+| **Daily Imbalance**  | 1D        | FVG/OB on daily chart, scanned with 4H precision        | 1–2 days    |
+| **Weekly Imbalance** | 1W        | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week     |
 
-The bot can hold **one Daily position** and **one Weekly position simultaneously**.
+The bot can hold **one Daily position** and **one Weekly position
+simultaneously**.
 
 ---
 
@@ -1091,13 +1141,15 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
 
 ### Exchange Interaction
 
-- **[[CCXT](https://ccxt.com/)](https://ccxt.com/)** — Unified library for crypto exchange APIs
+- **[[CCXT](https://ccxt.com/)](https://ccxt.com/)** — Unified library for
+  crypto exchange APIs
   - Used for: Fetching OHLCV, tickers, order books, balances, placing orders
   - Exchange: Crypto.com (spot trading)
 
 ### Technical Analysis
 
-- **[[Pandas-TA](https://twopirllc.github.io/pandas-ta/)](https://twopirllc.github.io/pandas-ta/)** — Technical analysis indicators
+- **[[Pandas-TA](https://twopirllc.github.io/pandas-ta/)](https://twopirllc.github.io/pandas-ta/)**
+  — Technical analysis indicators
   - **RSI (14)** — Relative Strength Index for overbought/oversold
   - **Bollinger Bands (20,2)** — Volatility bands
   - **MACD (12,26,9)** — Trend momentum
@@ -1108,7 +1160,8 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
 
 ### AI Decision Making
 
-- **[[DeepSeek R1](https://deepseek.com/)](https://deepseek.com/)** — Free LLM for pre-screening (via OpenRouter)
+- **[[DeepSeek R1](https://deepseek.com/)](https://deepseek.com/)** — Free LLM
+  for pre-screening (via OpenRouter)
   - **Model**: `deepseek/deepseek-r1-0528:free`
   - Role: Quick go/no-go screener
   - Task: Determine if setup warrants full Opus analysis
@@ -1116,7 +1169,8 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
   - Cost: **FREE** (via OpenRouter)
   - Falls back to Opus on timeout/failure
 
-- **[[Anthropic Claude](https://www.anthropic.com/)](https://www.anthropic.com/)** — LLM for trading decisions
+- **[[Anthropic Claude](https://www.anthropic.com/)](https://www.anthropic.com/)**
+  — LLM for trading decisions
   - **Claude Opus 4.5** (`claude-opus-4-5-20251101`)
     - Role: Full Opportunity Analyst (only after DeepSeek approval)
     - Task: Analyze market data, identify imbalances, output trade signals
@@ -1125,7 +1179,8 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
 ### News Sentiment Analysis
 
 - **RSS News Client** — Real-time crypto news aggregation
-  - **Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin Magazine, NewsBTC, CryptoPotato
+  - **Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin Magazine,
+    NewsBTC, CryptoPotato
   - **Sentiment Analysis**: Bullish/bearish keyword detection
   - **Integration**: News context added to LLM analysis prompts
   - **Caching**: 5-minute in-memory cache for performance
@@ -1159,8 +1214,10 @@ The bot runs a continuous pipeline every 5 minutes. Here's the complete flow:
   - Written by Opus after each trade
   - Used in subsequent analysis prompts
   - Mirrored in SurrealDB with graph edges to source trades
-  - **Belief scoring**: Relevance based on regime match, symbol match, timeframe match, and recency
-  - **Injected per analysis**: Up to 5 relevant beliefs injected into each LLM prompt
+  - **Belief scoring**: Relevance based on regime match, symbol match, timeframe
+    match, and recency
+  - **Injected per analysis**: Up to 5 relevant beliefs injected into each LLM
+    prompt
 
 ---
 
@@ -1186,12 +1243,12 @@ Identifies institutional order blocks:
 
 Classifies market conditions for position sizing:
 
-| Regime | Condition |
-| --- | --- |
-| **TRENDING_UP** | ADX > 25, price above EMA50 |
+| Regime            | Condition                   |
+| ----------------- | --------------------------- |
+| **TRENDING_UP**   | ADX > 25, price above EMA50 |
 | **TRENDING_DOWN** | ADX > 25, price below EMA50 |
-| **VOLATILE** | ATR > 1.5x average ATR |
-| **RANGING** | Default state |
+| **VOLATILE**      | ATR > 1.5x average ATR      |
+| **RANGING**       | Default state               |
 
 ### 4. Support/Resistance Identification
 
@@ -1204,27 +1261,31 @@ Uses pivot point detection (5-candle window) to identify key levels for:
 ### 5. Multi-Timeframe Analysis
 
 | Position Type | Primary TF | Context TF |
-| --- | --- | --- |
-| Daily | 1D | 4H |
-| Weekly | 1W | 1D |
+| ------------- | ---------- | ---------- |
+| Daily         | 1D         | 4H         |
+| Weekly        | 1W         | 1D         |
 
 ### 6. Regime-Based Position Sizing
 
-| Condition | Size |
-| --- | --- |
-| Normal conditions | 45% of capital per position |
-| Volatile market | 22.5% (50% reduction) |
-| Counter-trend trades | 22.5% (50% reduction) |
+| Condition            | Size                        |
+| -------------------- | --------------------------- |
+| Normal conditions    | 45% of capital per position |
+| Volatile market      | 22.5% (50% reduction)       |
+| Counter-trend trades | 22.5% (50% reduction)       |
 
 ### 7. News Sentiment Integration
 
 Real-time news sentiment analysis integrated into trading decisions:
 
-- **7 RSS Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin Magazine, NewsBTC, CryptoPotato
-- **Sentiment Detection**: Bullish/bearish keyword analysis with confidence scoring
-- **Smart Filtering**: BTC-specific news for Bitcoin pairs, general crypto news for others
+- **7 RSS Sources**: CoinTelegraph, CoinDesk, Decrypt, The Block, Bitcoin
+  Magazine, NewsBTC, CryptoPotato
+- **Sentiment Detection**: Bullish/bearish keyword analysis with confidence
+  scoring
+- **Smart Filtering**: BTC-specific news for Bitcoin pairs, general crypto news
+  for others
 - **Non-Blocking**: 15-second timeout ensures news never delays trade execution
-- **Deduplication**: Jaccard similarity (0.8 threshold) removes duplicate headlines
+- **Deduplication**: Jaccard similarity (0.8 threshold) removes duplicate
+  headlines
 
 Example news sentiment output in LLM prompt:
 
@@ -1241,12 +1302,12 @@ Headlines:
 
 The bot fetches the daily Fear & Greed Index from alternative.me API:
 
-| Range | Label | Effect |
-| --- | --- | --- |
-| 0–25 | Extreme Fear | Elevated conviction for longs |
-| 26–45 | Fear | — |
-| 46–55 | Neutral | — |
-| 56–75 | Greed | — |
+| Range  | Label         | Effect                                          |
+| ------ | ------------- | ----------------------------------------------- |
+| 0–25   | Extreme Fear  | Elevated conviction for longs                   |
+| 26–45  | Fear          | —                                               |
+| 46–55  | Neutral       | —                                               |
+| 56–75  | Greed         | —                                               |
 | 76–100 | Extreme Greed | Elevated conviction for shorts / tighter sizing |
 
 This index is included in LLM prompts to inform trading decisions.
@@ -1256,6 +1317,7 @@ This index is included in LLM prompts to inform trading decisions.
 Two-stage AI analysis for cost optimization:
 
 **Stage 1 — DeepSeek R1 (Free)**:
+
 - Quick go/no-go decision before expensive Opus call
 - Uses `deepseek/deepseek-r1-0528:free` via OpenRouter
 - 30-second timeout (free tier)
@@ -1264,40 +1326,41 @@ Two-stage AI analysis for cost optimization:
 - Falls back to Opus on timeout/failure
 
 **Stage 2 — Claude Opus 4.5**:
+
 - Only called if DeepSeek approves (proceed=true)
 - Full analysis with news sentiment
 - More expensive but more thorough
 
 **Screening Logic**:
 
-| DeepSeek Signal | Confidence | Action |
-| --- | --- | --- |
-| BUY/SELL | HIGH/MEDIUM | Proceed to Opus |
-| BUY/SELL | LOW | Stay on watchlist |
-| NEUTRAL | Any | Stay on watchlist |
-| Timeout/Failure | — | Fall back to Opus |
+| DeepSeek Signal | Confidence  | Action            |
+| --------------- | ----------- | ----------------- |
+| BUY/SELL        | HIGH/MEDIUM | Proceed to Opus   |
+| BUY/SELL        | LOW         | Stay on watchlist |
+| NEUTRAL         | Any         | Stay on watchlist |
+| Timeout/Failure | —           | Fall back to Opus |
 
 **Logging Prefixes**:
 
-| Prefix | Meaning |
-| --- | --- |
-| 🔍 | DeepSeek approved — escalating to Opus |
-| ⏭️ | DeepSeek screened out — Opus skipped |
-| ⚠️ | DeepSeek failed — falling back to Opus |
-| 💬 | DeepSeek reasoning output |
+| Prefix | Meaning                                |
+| ------ | -------------------------------------- |
+| 🔍     | DeepSeek approved — escalating to Opus |
+| ⏭️     | DeepSeek screened out — Opus skipped   |
+| ⚠️     | DeepSeek failed — falling back to Opus |
+| 💬     | DeepSeek reasoning output              |
 
 ---
 
 ## Risk Protections
 
-| Protection | Value | Description |
-| --- | --- | --- |
-| **Daily Cost Limit** | $1.00 max | Stops LLM calls if API costs exceed limit |
-| **Spread Limit** | 0.5% max | Aborts trade if bid-ask spread too wide |
-| **Min Volume** | $1M USD min | Aborts trade if 24h volume too low |
-| **Max Drawdown** | 10% weekly | Loss limit to prevent large drawdowns |
-| **Position Size** | 45% capital | Leaves buffer for managing positions |
-| **Paper Trading** | Default ON | All trades simulated unless disabled |
+| Protection           | Value       | Description                               |
+| -------------------- | ----------- | ----------------------------------------- |
+| **Daily Cost Limit** | $1.00 max   | Stops LLM calls if API costs exceed limit |
+| **Spread Limit**     | 0.5% max    | Aborts trade if bid-ask spread too wide   |
+| **Min Volume**       | $1M USD min | Aborts trade if 24h volume too low        |
+| **Max Drawdown**     | 10% weekly  | Loss limit to prevent large drawdowns     |
+| **Position Size**    | 45% capital | Leaves buffer for managing positions      |
+| **Paper Trading**    | Default ON  | All trades simulated unless disabled      |
 
 ### Order Book Imbalance
 
@@ -1308,13 +1371,13 @@ The bot fetches real-time order book data to measure buying/selling pressure:
 - **Top-10 Imbalance**: Sum of top 10 bids vs asks
 - **Micro-Price**: Volume-weighted mid-price for more accurate pricing
 
-| Label | Threshold |
-| --- | --- |
-| Strong Bid Pressure | ≥ 1.5x |
-| Mild Bid Pressure | ≥ 1.15x |
-| Balanced | — |
-| Mild Ask Pressure | ≤ 0.87x |
-| Strong Ask Pressure | ≤ 0.67x |
+| Label               | Threshold |
+| ------------------- | --------- |
+| Strong Bid Pressure | ≥ 1.5x    |
+| Mild Bid Pressure   | ≥ 1.15x   |
+| Balanced            | —         |
+| Mild Ask Pressure   | ≤ 0.87x   |
+| Strong Ask Pressure | ≤ 0.67x   |
 
 ---
 
@@ -1322,23 +1385,23 @@ The bot fetches real-time order book data to measure buying/selling pressure:
 
 The bot tracks performance metrics per trading session for funnel analysis:
 
-| Metric | Description |
-| --- | --- |
-| **Zones Entered** | Opportunities that retraced into the imbalance zone |
-| **Rejected (Candle)** | Failed rejection candle confirmation gate |
-| **Rejected (Volume)** | Failed volume confirmation gate |
-| **Rejected (DeepSeek)** | DeepSeek pre-screening said no |
-| **Rejected (Opus)** | Claude Opus analysis said no |
-| **Trades Executed** | Successfully executed trades |
+| Metric                  | Description                                         |
+| ----------------------- | --------------------------------------------------- |
+| **Zones Entered**       | Opportunities that retraced into the imbalance zone |
+| **Rejected (Candle)**   | Failed rejection candle confirmation gate           |
+| **Rejected (Volume)**   | Failed volume confirmation gate                     |
+| **Rejected (DeepSeek)** | DeepSeek pre-screening said no                      |
+| **Rejected (Opus)**     | Claude Opus analysis said no                        |
+| **Trades Executed**     | Successfully executed trades                        |
 
 Sessions are tracked by market hours (Eastern Time):
 
-| Session | Hours (ET) |
-| --- | --- |
-| 🌏 ASIA | 8 PM – 5 AM |
-| 🇬🇧 LONDON | 3 AM – 8 AM |
+| Session                | Hours (ET)  |
+| ---------------------- | ----------- |
+| 🌏 ASIA                | 8 PM – 5 AM |
+| 🇬🇧 LONDON              | 3 AM – 8 AM |
 | 🇬🇧🇺🇸 LONDON/NY OVERLAP | 8 AM – 1 PM |
-| 🇺🇸 NEW YORK | 1 PM – 5 PM |
+| 🇺🇸 NEW YORK            | 1 PM – 5 PM |
 
 Session reports are automatically sent via Telegram when the session changes.
 
@@ -1350,31 +1413,34 @@ Before executing a trade, the bot applies multiple confirmation gates:
 
 ### 1. Rejection Candle Confirmation
 
-After price retraces into an imbalance zone, the bot waits for a confirmation candle with a valid rejection pattern:
+After price retraces into an imbalance zone, the bot waits for a confirmation
+candle with a valid rejection pattern:
 
 **Bullish Setups** (price dropping into bullish zone):
 
-| Pattern | Criteria |
-| --- | --- |
-| Hammer / Pin Bar | Lower wick ≥ 2x candle body, small upper wick |
-| Dragonfly Doji | Body < 30% of range, lower wick > 60% of range |
+| Pattern           | Criteria                                                   |
+| ----------------- | ---------------------------------------------------------- |
+| Hammer / Pin Bar  | Lower wick ≥ 2x candle body, small upper wick              |
+| Dragonfly Doji    | Body < 30% of range, lower wick > 60% of range             |
 | Bullish Engulfing | Current bullish candle fully engulfs previous bearish body |
 
 **Bearish Setups** (price rising into bearish zone):
 
-| Pattern | Criteria |
-| --- | --- |
-| Shooting Star | Upper wick ≥ 2x candle body, small lower wick |
-| Gravestone Doji | Body < 30% of range, upper wick > 60% of range |
+| Pattern           | Criteria                                                   |
+| ----------------- | ---------------------------------------------------------- |
+| Shooting Star     | Upper wick ≥ 2x candle body, small lower wick              |
+| Gravestone Doji   | Body < 30% of range, upper wick > 60% of range             |
 | Bearish Engulfing | Current bearish candle fully engulfs previous bullish body |
 
 ### 2. Volume Confirmation
 
-The confirmation candle must have above-average volume (> 20-period SMA) to validate institutional interest.
+The confirmation candle must have above-average volume (> 20-period SMA) to
+validate institutional interest.
 
 ### 3. DeepSeek Pre-Screening
 
-Free LLM screening layer provides initial go/no-go decision. See [[DeepSeek Pre-Screening Layer](https://claude.ai/chat/2a906112-d76e-4d85-8ccd-3cfa3ecd7f5c#8-deepseek-pre-screening-layer)](#8-deepseek-pre-screening-layer).
+Free LLM screening layer provides initial go/no-go decision. See
+[[DeepSeek Pre-Screening Layer](https://claude.ai/chat/2a906112-d76e-4d85-8ccd-3cfa3ecd7f5c#8-deepseek-pre-screening-layer)](#8-deepseek-pre-screening-layer).
 
 ---
 
@@ -1384,21 +1450,21 @@ The bot actively manages open positions using AI reviews.
 
 ### Review Triggers
 
-| Trigger | Description |
-| --- | --- |
-| **Danger Zone** | Price within 0.5% of stop loss |
-| **Milestone 1R** | Position reached 1x risk (100% of SL distance) profit |
-| **Milestone 2R** | Position reached 2x risk (200% of SL distance) profit |
-| **Stale Position** | 50% of time elapsed with < 0.5% profit |
-| **Regime Change** | Market regime shifted from entry conditions |
-| **Sentiment Flip** | News sentiment reversed from entry |
+| Trigger            | Description                                           |
+| ------------------ | ----------------------------------------------------- |
+| **Danger Zone**    | Price within 0.5% of stop loss                        |
+| **Milestone 1R**   | Position reached 1x risk (100% of SL distance) profit |
+| **Milestone 2R**   | Position reached 2x risk (200% of SL distance) profit |
+| **Stale Position** | 50% of time elapsed with < 0.5% profit                |
+| **Regime Change**  | Market regime shifted from entry conditions           |
+| **Sentiment Flip** | News sentiment reversed from entry                    |
 
 ### AI Review Cooldowns
 
-| Model | Cooldown | Description |
-| --- | --- | --- |
+| Model        | Cooldown   | Description                                    |
+| ------------ | ---------- | ---------------------------------------------- |
 | **DeepSeek** | 30 minutes | Minimum time between DeepSeek position reviews |
-| **Opus** | 6 hours | Minimum time between Opus position reviews |
+| **Opus**     | 6 hours    | Minimum time between Opus position reviews     |
 
 ### AI Actions
 
@@ -1410,11 +1476,11 @@ When triggered, AI can:
 
 ### Position Exit Rules
 
-| Rule | Daily Positions | Weekly Positions |
-| --- | --- | --- |
-| **Break-Even** | > 1.5% profit → SL to entry | > 3.0% profit → SL to entry |
+| Rule              | Daily Positions                      | Weekly Positions                     |
+| ----------------- | ------------------------------------ | ------------------------------------ |
+| **Break-Even**    | > 1.5% profit → SL to entry          | > 3.0% profit → SL to entry          |
 | **Trailing Stop** | > 3% profit → Trail at −2% from peak | > 5% profit → Trail at −3% from peak |
-| **Time Exit** | 48h with < 1% profit | 336h (14 days) with < 2% profit |
+| **Time Exit**     | 48h with < 1% profit                 | 336h (14 days) with < 2% profit      |
 
 ---
 
@@ -1424,15 +1490,18 @@ The bot analyzes volume distribution to identify high-probability zones:
 
 - **Volume Nodes**: Price levels with high trading activity
 - **Volume Gaps**: Areas with low volume (likely to fill)
-- **Volume Spike Detection**: > 2x average volume indicates institutional activity
+- **Volume Spike Detection**: > 2x average volume indicates institutional
+  activity
 
-Volume analysis is used alongside imbalance detection to prioritise high-probability setups.
+Volume analysis is used alongside imbalance detection to prioritise
+high-probability setups.
 
 ---
 
 ## Configuration
 
-All settings are in [`[config.py](https://claude.ai/chat/config.py)`](config.py):
+All settings are in
+[`[config.py](https://claude.ai/chat/config.py)`](config.py):
 
 ```python
 # Trading Pairs
@@ -1522,7 +1591,8 @@ SURREALDB_URL=surrealkv://data/surreal.db   # embedded (default)
 python main.py
 ```
 
-The bot starts in **Paper Trading mode** by default with a $50 simulated balance. To enable real trading, set the following in `config.py`:
+The bot starts in **Paper Trading mode** by default with a $50 simulated
+balance. To enable real trading, set the following in `config.py`:
 
 ```python
 PAPER_TRADING = False
@@ -1532,27 +1602,30 @@ PAPER_TRADING = False
 
 ## SurrealDB Data Layer
 
-The bot uses SurrealDB as a secondary data store that mirrors SQLite and JSON writes, then gradually replaces them as the primary read source for AI context retrieval.
+The bot uses SurrealDB as a secondary data store that mirrors SQLite and JSON
+writes, then gradually replaces them as the primary read source for AI context
+retrieval.
 
 ### Architecture: Dual-Write with Progressive Read Migration
 
-| Phase | Writes | Reads |
-| --- | --- | --- |
-| **Phase 1** (Dual-Write) | SQLite/JSON + SurrealDB (shadow) | SQLite/JSON only |
+| Phase                    | Writes                           | Reads                                         |
+| ------------------------ | -------------------------------- | --------------------------------------------- |
+| **Phase 1** (Dual-Write) | SQLite/JSON + SurrealDB (shadow) | SQLite/JSON only                              |
 | **Phase 2** (Read Layer) | SQLite/JSON + SurrealDB (shadow) | **SurrealDB-first** → fallback to SQLite/JSON |
 
 ### Phase 1: Dual-Write Shadow Layer
 
 When enabled, every write operation is duplicated to SurrealDB:
 
-| Record Type | SurrealDB Record | Graph Edge |
-| --- | --- | --- |
-| Trade | `trade:{id}` | — |
-| Belief | `belief:{id}` | `belief:{id}->learned_from->trade:{trade_id}` |
-| Screening | `screening:{id}` | — |
-| Bot State | `state:bot` | — |
+| Record Type | SurrealDB Record | Graph Edge                                    |
+| ----------- | ---------------- | --------------------------------------------- |
+| Trade       | `trade:{id}`     | —                                             |
+| Belief      | `belief:{id}`    | `belief:{id}->learned_from->trade:{trade_id}` |
+| Screening   | `screening:{id}` | —                                             |
+| Bot State   | `state:bot`      | —                                             |
 
-The graph edge (`belief->learned_from->trade`) captures which trade a belief was learned from, enabling regime-based belief retrieval in Phase 2.
+The graph edge (`belief->learned_from->trade`) captures which trade a belief was
+learned from, enabling regime-based belief retrieval in Phase 2.
 
 ### Phase 2: Read Layer for AI Context
 
@@ -1561,7 +1634,8 @@ Phase 2 upgrades two hot paths that feed context into Opus:
 #### 1. Belief Retrieval (for trade analysis prompts)
 
 - **Before**: In-memory Python scoring over `beliefs.json` based on tag matching
-- **After**: SurrealDB graph query that filters by the regime of the _source trade_
+- **After**: SurrealDB graph query that filters by the regime of the _source
+  trade_
 
 ```sql
 -- Graph traversal ranks beliefs by source trade regime
@@ -1571,7 +1645,8 @@ WHERE symbol = $symbol
 ORDER BY regime_match DESC, timestamp DESC
 ```
 
-This is semantically richer — a belief earns relevance from what actually happened, not from how it was labelled.
+This is semantically richer — a belief earns relevance from what actually
+happened, not from how it was labelled.
 
 #### 2. Trade Context for Analysis (`analyze_trades.py`)
 
@@ -1589,14 +1664,15 @@ The query progressively loosens filters if too few results:
 
 All SurrealDB operations have automatic fallbacks:
 
-| Operation | Fallback |
-| --- | --- |
-| Belief query fails | JSON scoring over `beliefs.json` |
-| Belief query returns empty | JSON scoring over `beliefs.json` |
-| Trade query fails | SQLite `get_trades_by_conditions()` |
-| Trade query returns empty | SQLite `get_recent_trades(limit=50)` |
+| Operation                  | Fallback                             |
+| -------------------------- | ------------------------------------ |
+| Belief query fails         | JSON scoring over `beliefs.json`     |
+| Belief query returns empty | JSON scoring over `beliefs.json`     |
+| Trade query fails          | SQLite `get_trades_by_conditions()`  |
+| Trade query returns empty  | SQLite `get_recent_trades(limit=50)` |
 
-Fallbacks are transparent — callers receive identical data shapes regardless of which source was used. Logs always indicate the source at INFO level:
+Fallbacks are transparent — callers receive identical data shapes regardless of
+which source was used. Logs always indicate the source at INFO level:
 
 ```
 [SurrealDB] Loaded 5 beliefs for BTC/USDT/daily regime=TRENDING_UP (3 regime-matched)
@@ -1606,13 +1682,14 @@ Fallbacks are transparent — callers receive identical data shapes regardless o
 
 ### SurrealDB Configuration
 
-| Variable | Default | Description |
-| --- | --- | --- |
-| `SURREALDB_URL` | `surrealkv://data/surreal.db` | Embedded KV store (no server) |
-| | `ws://localhost:8000` | Standalone SurrealDB server |
-| `READ_TIMEOUT_SECS` | `3` | Max wait for SurrealDB reads |
+| Variable            | Default                       | Description                   |
+| ------------------- | ----------------------------- | ----------------------------- |
+| `SURREALDB_URL`     | `surrealkv://data/surreal.db` | Embedded KV store (no server) |
+|                     | `ws://localhost:8000`         | Standalone SurrealDB server   |
+| `READ_TIMEOUT_SECS` | `3`                           | Max wait for SurrealDB reads  |
 
-> SurrealDB is optional. If the package is not installed or `SURREALDB_URL` is empty, the bot gracefully degrades to SQLite/JSON-only operation.
+> SurrealDB is optional. If the package is not installed or `SURREALDB_URL` is
+> empty, the bot gracefully degrades to SQLite/JSON-only operation.
 
 ---
 
@@ -1696,47 +1773,47 @@ The bot maintains state in `data/bot_state.json`:
 
 All trades are logged to SQLite (`data/trades.db`):
 
-| Field | Description |
-| --- | --- |
-| `id` | Unique trade ID |
-| `symbol` | Trading pair |
-| `timeframe` | daily/weekly |
-| `side` | buy/sell |
-| `entry_price` | Entry price |
-| `exit_price` | Exit price (when closed) |
-| `size` | Position size |
-| `pnl` | Profit/loss in USD |
-| `pnl_percent` | Profit/loss percentage |
-| `entry_time` | Unix timestamp of entry |
-| `exit_time` | Unix timestamp of exit |
-| `entry_reason` | Why the trade was entered |
-| `exit_reason` | Why the trade was exited |
-| `stop_loss` | SL price |
-| `take_profit` | TP price |
-| `regime` | Market regime at entry |
-| `market_context` | JSON snapshot of indicators |
-| `analysis_context` | JSON of LLM analysis |
-| `status` | OPEN/CLOSED |
+| Field              | Description                 |
+| ------------------ | --------------------------- |
+| `id`               | Unique trade ID             |
+| `symbol`           | Trading pair                |
+| `timeframe`        | daily/weekly                |
+| `side`             | buy/sell                    |
+| `entry_price`      | Entry price                 |
+| `exit_price`       | Exit price (when closed)    |
+| `size`             | Position size               |
+| `pnl`              | Profit/loss in USD          |
+| `pnl_percent`      | Profit/loss percentage      |
+| `entry_time`       | Unix timestamp of entry     |
+| `exit_time`        | Unix timestamp of exit      |
+| `entry_reason`     | Why the trade was entered   |
+| `exit_reason`      | Why the trade was exited    |
+| `stop_loss`        | SL price                    |
+| `take_profit`      | TP price                    |
+| `regime`           | Market regime at entry      |
+| `market_context`   | JSON snapshot of indicators |
+| `analysis_context` | JSON of LLM analysis        |
+| `status`           | OPEN/CLOSED                 |
 
 ### Screening Log
 
 DeepSeek screening results are also logged to `data/trades.db`:
 
-| Field | Description |
-| --- | --- |
-| `id` | Unique screening ID |
-| `timestamp` | Unix timestamp |
-| `symbol` | Trading pair |
-| `timeframe` | daily/weekly |
-| `model` | Model used (deepseek-r1) |
-| `signal` | BUY/SELL/NEUTRAL |
-| `confidence` | HIGH/MEDIUM/LOW |
-| `reasoning` | Brief explanation |
-| `proceed` | 1 if approved for Opus, 0 if not |
-| `prompt_tokens` | Token count (logged, not charged) |
+| Field               | Description                       |
+| ------------------- | --------------------------------- |
+| `id`                | Unique screening ID               |
+| `timestamp`         | Unix timestamp                    |
+| `symbol`            | Trading pair                      |
+| `timeframe`         | daily/weekly                      |
+| `model`             | Model used (deepseek-r1)          |
+| `signal`            | BUY/SELL/NEUTRAL                  |
+| `confidence`        | HIGH/MEDIUM/LOW                   |
+| `reasoning`         | Brief explanation                 |
+| `proceed`           | 1 if approved for Opus, 0 if not  |
+| `prompt_tokens`     | Token count (logged, not charged) |
 | `completion_tokens` | Token count (logged, not charged) |
-| `raw_response` | Full model JSON response |
-| `escalated_to_opus` | 1 if Opus was called, 0 if not |
+| `raw_response`      | Full model JSON response          |
+| `escalated_to_opus` | 1 if Opus was called, 0 if not    |
 
 ---
 
@@ -1756,14 +1833,14 @@ DeepSeek screening results are also logged to `data/trades.db`:
 
 ## Cost Efficiency
 
-| Strategy | Description |
-| --- | --- |
-| **DeepSeek pre-screening** | Free tier filters out weak setups before Opus |
-| **Watchlist-based approach** | Only analyzes when price retraces into zones |
-| **CSV formatting** | Reduces tokens by 40–50% vs JSON |
-| **Prompt caching** | 90% discount on Anthropic cache reads |
-| **Daily cost limit** | $1/day cap prevents runaway spending |
-| **Dual model** | DeepSeek (free) → Opus (paid) only when approved |
+| Strategy                     | Description                                      |
+| ---------------------------- | ------------------------------------------------ |
+| **DeepSeek pre-screening**   | Free tier filters out weak setups before Opus    |
+| **Watchlist-based approach** | Only analyzes when price retraces into zones     |
+| **CSV formatting**           | Reduces tokens by 40–50% vs JSON                 |
+| **Prompt caching**           | 90% discount on Anthropic cache reads            |
+| **Daily cost limit**         | $1/day cap prevents runaway spending             |
+| **Dual model**               | DeepSeek (free) → Opus (paid) only when approved |
 
 ---
 
@@ -1791,17 +1868,176 @@ The bot uses Eastern Time (ET) timestamps with trading session tracking:
 2024-01-15 09:30:00 ET | 🇺🇸 NEW YORK | strategy - INFO - Running pipeline...
 ```
 
-| Session | Hours (ET) |
-| --- | --- |
-| 🌏 ASIA | 8 PM – 5 AM |
-| 🇬🇧 LONDON | 3 AM – 8 AM |
+| Session                | Hours (ET)  |
+| ---------------------- | ----------- |
+| 🌏 ASIA                | 8 PM – 5 AM |
+| 🇬🇧 LONDON              | 3 AM – 8 AM |
 | 🇬🇧🇺🇸 LONDON/NY OVERLAP | 8 AM – 1 PM |
-| 🇺🇸 NEW YORK | 1 PM – 5 PM |
+| 🇺🇸 NEW YORK            | 1 PM – 5 PM |
+
+---
+
+## Self-Reflection & Belief System
+
+The bot implements a self-reflection system where it learns from each trade's
+outcome. After each position closes, Opus generates a "belief" — a first-person
+reflection on what went right or wrong.
+
+### How It Works
+
+1. **Belief Generation**: When a position closes, Opus analyzes the trade and
+   writes a belief about the outcome
+2. **Storage**: Beliefs are stored in `data/beliefs.json` and mirrored to
+   SurrealDB
+3. **Graph Relationships**: In SurrealDB, beliefs are linked to their source
+   trades via graph edges (`belief->learned_from->trade`)
+4. **Relevance Scoring**: When analyzing new opportunities, the bot retrieves
+   the most relevant beliefs based on:
+   - Symbol match (+3 points)
+   - Timeframe match (+2 points)
+   - Regime match (+1 point)
+   - Setup type match (+1 point)
+5. **Prompt Injection**: Up to 5 relevant beliefs are injected into each LLM
+   analysis prompt
+
+### Belief Format
+
+```json
+{
+  "id": "belief_1234567890",
+  "timestamp": 1234567890,
+  "symbol": "BTC/USDT",
+  "timeframe": "daily",
+  "outcome": "WIN",
+  "pnl_percent": 2.5,
+  "belief": "I correctly identified the bullish FVG and waited for rejection confirmation...",
+  "tags": ["FVG", "TRENDING_UP", "REJECTION"],
+  "confidence_in_belief": "HIGH"
+}
+```
+
+### SurrealDB Graph Queries
+
+The belief retrieval uses graph traversal to prioritize beliefs from trades with
+matching regimes:
+
+```sql
+SELECT * FROM belief
+WHERE symbol = $symbol
+  AND timeframe = $timeframe
+ORDER BY regime_match DESC, timestamp DESC
+```
+
+---
+
+## Position Exit Reasons
+
+Positions can be closed for multiple reasons:
+
+| Reason                 | Description                                         |
+| ---------------------- | --------------------------------------------------- |
+| **Stop Loss**          | Price hit the stop loss level                       |
+| **Take Profit**        | Price hit the take profit target                    |
+| **Time Exit (Stale)**  | Position held too long without sufficient profit    |
+| **AI Exit (DeepSeek)** | DeepSeek recommended closing during position review |
+| **AI Exit (Opus)**     | Opus recommended closing during position review     |
+| **Break-Even**         | Stop loss moved to entry price after threshold      |
+| **Trailing Stop**      | Stop loss moved up as price advanced                |
+
+All exit reasons are logged to the trade database for later analysis and belief
+generation.
+
+---
+
+## AI Position Management Actions
+
+When AI reviews a position, it can take the following actions:
+
+| Action           | Description                                                    |
+| ---------------- | -------------------------------------------------------------- |
+| **HOLD**         | Continue holding the position as-is                            |
+| **TIGHTEN_STOP** | Move stop loss to a tighter level (DeepSeek/Opus can suggest)  |
+| **EXIT_NOW**     | Immediately close the position                                 |
+| **ESCALATE**     | Escalate from DeepSeek to Opus for more thorough analysis      |
+| **ADJUST_STOP**  | Opus suggests a new stop loss level (higher than current)      |
+| **EXIT_PARTIAL** | Close 50% of the position (recommendation only, not automated) |
+
+### AI Review Flow
+
+1. **Event Detection** (local, no API): Detects danger zone, milestones, regime
+   change, sentiment flip, stale warning
+2. **DeepSeek Review**: Quick analysis with 30-minute cooldown between reviews
+3. **Action**: DeepSeek can TIGHTEN_STOP, EXIT_NOW, or ESCALATE to Opus
+4. **Opus Review** (if escalated): Full analysis with 6-hour cooldown
+5. **Action**: Opus can EXIT_NOW, ADJUST_STOP, or EXIT_PARTIAL
+
+---
+
+## Volume Profile Analysis Details
+
+The bot calculates Volume Profile to identify high-probability price zones:
+
+### Key Metrics
+
+| Metric                     | Description                                      |
+| -------------------------- | ------------------------------------------------ |
+| **POC (Point of Control)** | Price level with highest trading volume          |
+| **VAH (Value Area High)**  | Upper boundary of the value area (70% of volume) |
+| **VAL (Value Area Low)**   | Lower boundary of the value area (70% of volume) |
+
+### How It's Used
+
+- **FVG Validation**: FVGs that overlap with Value Area are considered stronger
+- **OB Strength**: Order blocks near the POC are marked as "high" strength
+- **Trade Selection**: Imbalances in high-volume areas are prioritized
+
+### Parameters
+
+| Parameter  | Default | Description                               |
+| ---------- | ------- | ----------------------------------------- |
+| `lookback` | 100     | Number of candles for profile calculation |
+| `bins`     | 50      | Number of price bins in the profile       |
+
+---
+
+## News Client Advanced Features
+
+### News Sources
+
+| Source           | Type                |
+| ---------------- | ------------------- |
+| CoinTelegraph    | General Crypto News |
+| CoinDesk         | General Crypto News |
+| Decrypt          | General Crypto News |
+| The Block        | General Crypto News |
+| Bitcoin Magazine | Bitcoin-specific    |
+| NewsBTC          | General Crypto News |
+| CryptoPotato     | General Crypto News |
+
+### News Filtering Methods
+
+| Method                | Description                                               |
+| --------------------- | --------------------------------------------------------- |
+| `get_bitcoin_news()`  | Filters for BTC-specific keywords (bitcoin, btc, satoshi) |
+| `get_defi_news()`     | Filters for DeFi-related keywords                         |
+| `get_breaking_news()` | Articles published within last 2 hours                    |
+| `search_news(query)`  | Custom keyword search                                     |
+
+### Deduplication
+
+Articles are deduplicated using Jaccard similarity (0.8 threshold) on title
+words.
+
+### Caching
+
+All news is cached in-memory for 5 minutes to avoid repeated API calls. The
+`get_cached_news()` method is used in the hot path to never block trade
+execution.
 
 ---
 
 ## Additional Documentation
 
-- [`[QUICK_START.md](https://claude.ai/chat/QUICK_START)`](QUICK_START) — Quick start guide
-- [`[OPTIMIZATION_GUIDE.md](https://claude.ai/chat/OPTIMIZATION_GUIDE)`](OPTIMIZATION_GUIDE) — Cost optimisation strategies
-- [`[CHANGES_SUMMARY.md](https://claude.ai/chat/CHANGES_SUMMARY)`](CHANGES_SUMMARY) — Recent changes summary
+- [`QUICK_START.md`](QUICK_START) — Quick start guide
+- [`OPTIMIZATION_GUIDE.md`](OPTIMIZATION_GUIDE) — Cost optimisation strategies
+- [`CHANGES_SUMMARY.md`](CHANGES_SUMMARY) — Recent changes summary
