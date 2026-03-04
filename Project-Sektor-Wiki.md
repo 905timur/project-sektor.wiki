@@ -61,8 +61,7 @@ Weekly Imbalance | 1W | Major FVG/OB on weekly chart, scanned with 1D precision 
 <h2>Additional Documentation</h2>
 <ul>
 <li><a href="https://claude.ai/chat/QUICK_START"><code>QUICK_START.md</code></a> — Quick start guide</li>
-<li><a href="https://claude.ai/chat/OPTIMIZATION_GUIDE"><code>OPTIMIZATION_GUIDE.md</code></a> — Cost optimisation strategies</li>
-<li><a href="https://claude.ai/chat/CHANGES_SUMMARY"><code>CHANGES_SUMMARY.md</code></a> — Recent changes summary</li>
+
 </ul></body></html># Imbalance Trading Bot (Survival Mode)
 
 > **⚠️ IMPORTANT: This bot is for educational and research purposes only.**
