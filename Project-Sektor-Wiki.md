@@ -1,28 +1,28 @@
-# Imbalance Trading Bot (Survival Mode)
+# Imbalance Trading Agent (Survival Mode)
 
-> **⚠️ IMPORTANT: This bot is for educational and research purposes only.**
+> **⚠️ IMPORTANT: This agent is for educational and research purposes only.**
 >
 > - **Not Financial Advice:** This software is not investment advice, financial
 >   advice, or trading advice.
 > - **High Risk:** Trading cryptocurrencies carries substantial risk of loss.
 >   You can lose your entire investment.
 > - **Past Performance:** Past performance does not guarantee future results.
-> - **Paper Trading Default:** This bot runs in paper trading mode by default
+> - **Paper Trading Default:** This agent runs in paper trading mode by default
 >   for a reason. Always test thoroughly with paper trading before using real
 >   funds.
 > - **Use at Your Own Risk:** The author(s) are not responsible for any losses
 >   incurred while using this software.
 
-A Python-based crypto trading bot that identifies and trades **imbalance
+A Python-based crypto trading agent that identifies and trades **imbalance
 patterns** (Fair Value Gaps and Order Blocks) in cryptocurrency markets using
-AI-powered analysis. The bot is designed for capital preservation with strict
+AI-powered analysis. The agent is designed for capital preservation with strict
 risk controls.
 
 ---
 
 ## Table of Contents
 
-- [What This Bot Does](#what-this-bot-does)
+- [What This Agent Does](#what-this-agent-does)
 - [How It Works: The Decision Pipeline](#how-it-works-the-decision-pipeline)
 - [Tools & Technologies Used](#tools--technologies-used)
 - [Key Features](#key-features)
@@ -32,9 +32,9 @@ risk controls.
 
 ---
 
-## What This Bot Does
+## What This agent Does
 
-This bot scans cryptocurrency markets for **imbalance patterns** — Fair Value
+This agent scans cryptocurrency markets for **imbalance patterns** — Fair Value
 Gaps (FVGs) and Order Blocks (OBs) where price is likely to retrace and reverse.
 When detected, it uses AI to analyze the opportunity and execute trades
 autonomously.
@@ -46,14 +46,14 @@ autonomously.
 | **Daily Imbalance**  | 1D        | FVG/OB on daily chart, scanned with 4H precision        | 1–2 days    |
 | **Weekly Imbalance** | 1W        | Major FVG/OB on weekly chart, scanned with 1D precision | ~1 week     |
 
-The bot can hold **one Daily position** and **one Weekly position
+The agent can hold **one Daily position** and **one Weekly position
 simultaneously**.
 
 ---
 
 ## How It Works: The Decision Pipeline
 
-The bot runs a continuous pipeline every 5 minutes:
+The agent runs a continuous pipeline every 5 minutes:
 
 ```
 1. CHECK DAILY LIMITS
@@ -176,11 +176,11 @@ The bot runs a continuous pipeline every 5 minutes:
 
 ## Configuration
 
-The bot can be configured via **web UI** or by editing the config file.
+The agent can be configured via **web UI** or by editing the config file.
 
 ### Web UI (Recommended)
 
-The easiest way to configure the bot is via the built-in web dashboard:
+The easiest way to configure the agent is via the built-in web dashboard:
 
 ```bash
 # Run the web UI
@@ -255,7 +255,7 @@ TELEGRAM_CHAT_ID=your_chat_id
 ### 3. Run
 
 ```bash
-# Run the main trading bot
+# Run the main trading agent
 python files/main.py
 
 # Or run with the web UI
@@ -263,6 +263,6 @@ python -m ui.main
 # Then open http://localhost:8000
 ```
 
-The bot starts in **Paper Trading mode** by default with a $50 simulated
+The agent starts in **Paper Trading mode** by default with a $50 simulated
 balance. To enable real trading, set `PAPER_TRADING = False` in
 [`files/config.py`](files/config.py).
