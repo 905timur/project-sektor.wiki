@@ -1,4 +1,4 @@
-# Project Sektor |AI Trading Agent for Crpyto.com Exchange (Survival Mode)
+# Project Sektor | AI Trading Agent for Crpyto.com Exchange (Survival Mode)
 
 > **⚠️ IMPORTANT: This agent is for educational and research purposes only.**
 >
